@@ -707,21 +707,21 @@ const HomeSuperAdmin = () => {
   // ============================================================
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 font-sans p-4 sm:p-6 lg:p-8 select-none text-left w-full">
+    <div className="min-h-screen bg-white text-slate-100 font-sans p-4 sm:p-6 lg:p-8 select-none text-left w-full">
 
       {/* ======================================================
           HEADER SUPER ADMIN
       ====================================================== */}
 
-      <div className="max-w-7xl mx-auto bg-slate-900 border border-slate-800 rounded-2xl p-6 text-white shadow-xl mb-4 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+      <div className="max-w-7xl mx-auto  p-6  shadow-xl mb-4 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
 
         <div>
-          <h1 className="text-2xl font-black tracking-tight uppercase">
-            ESPACE SUPER ADMIN
+          <h1 className="super text-2xl font-black tracking-tight uppercase">
+            ESPACE REPARTISSEUR DES DONNEES
           </h1>
 
-          <p className="text-[11px] text-slate-400 mt-1 font-bold uppercase tracking-wide">
-            🔓 LeCloudScolaire Informatisé et Centralisé
+          <p className="leclou text-slate-400 mt-1 font-bold uppercase tracking-wide">
+            LeCloudScolaire Informatisé et Centralisé
           </p>
         </div>
 
@@ -730,9 +730,9 @@ const HomeSuperAdmin = () => {
           <button
             type="button"
             onClick={handleLogout}
-            className="w-full md:w-auto bg-red-600 hover:bg-red-700 text-white font-black text-xs uppercase tracking-wider px-4 py-2.5 rounded-xl transition cursor-pointer shadow-md"
+            className="btncloud w-full md:w-auto bg-red-600 hover:bg-red-700  font-black text-xs uppercase tracking-wider px-4 py-2.5 rounded-xl transition cursor-pointer shadow-md"
           >
-            🚪 Quitter le Noyau
+            Quitter le Noyau
           </button>
 
         </div>
@@ -742,35 +742,35 @@ const HomeSuperAdmin = () => {
           NAVIGATION
       ====================================================== */}
 
-      <div className="max-w-7xl mx-auto bg-slate-900 border border-slate-800 rounded-xl p-3 mb-6 flex flex-col sm:flex-row justify-between items-center gap-4 shadow-md">
+      <div className="max-w-7xl mx-auto bg-slate-900 p-3 mb-6 flex flex-col sm:flex-row justify-between items-center gap-4 shadow-md">
 
         <div className="flex flex-wrap gap-2 w-full sm:w-auto">
 
           <Link
             to="/superadmin/saas"
-            className="bg-slate-950 hover:bg-slate-800 border border-slate-800 text-orange-400 font-bold text-xs uppercase tracking-wider px-3.5 py-2 rounded-lg transition text-center w-full sm:w-auto"
+            className="linkcloud3 bg-slate-950 hover:bg-slate-800 border border-slate-800 text-orange-400 font-bold text-xs uppercase tracking-wider px-3 py-2.5 rounded-lg transition text-center w-full sm:w-auto"
           >
-            🏢 Config SaaS
+            🏢 Déployer Nouvelle École
           </Link>
 
           <Link
             to="/superadmin/ajouter"
-            className="bg-slate-950 hover:bg-slate-800 border border-slate-800 text-purple-400 font-bold text-xs uppercase tracking-wider px-3.5 py-2 rounded-lg transition text-center w-full sm:w-auto"
+            className="linkcloud2 bg-slate-950 hover:bg-slate-800 border border-slate-800 text-purple-400 font-bold text-xs uppercase tracking-wider px-3 py-2.5 rounded-lg transition text-center w-full sm:w-auto"
           >
             ➕ Ajouter Personnel
           </Link>
 
           <Link
             to="/superadmin/configure-terminal"
-            className="bg-slate-950 hover:bg-slate-800 border border-slate-800 text-blue-400 font-bold text-xs uppercase tracking-wider px-3.5 py-2 rounded-lg transition text-center w-full sm:w-auto"
+            className="linkcloud hover:bg-slate-800 border border-slate-800 text-blue-400 font-bold text-xs uppercase tracking-wider px-3 py-2.5 rounded-lg transition text-center w-full sm:w-auto"
           >
             🔐 Scellage Matériel
           </Link>
 
         </div>
 
-        <div className="text-[10px] bg-slate-950 border border-slate-800 text-slate-400 font-black px-3 py-1.5 rounded-lg uppercase tracking-wide">
-          ● Synchronisation Firestore Active
+        <div className="firestore text-[10px] bg-slate-950 border border-slate-800 text-slate-400 font-black px-3 py-1.5 rounded-lg uppercase tracking-wide">
+          <span className='boug'>● Synchronisation Firestore Active</span>
         </div>
 
       </div>
@@ -784,222 +784,14 @@ const HomeSuperAdmin = () => {
           {actionMsg}
         </div>
       )}
-
-      {/* ======================================================
-          ZONE PRINCIPALE
-      ====================================================== */}
-
-      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
-
-        {/* ====================================================
-            FORMULAIRE ECOLE
-        ==================================================== */}
-
-        <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl h-fit">
-
-          <h2 className="text-sm font-black text-white uppercase border-b border-slate-800 pb-2 mb-4">
-            🏛️ Déployer une Nouvelle École
-          </h2>
-
-          <form
-            onSubmit={handleDeployerEcole}
-            className="space-y-3.5 text-xs text-slate-200"
-          >
-
-            {/* INSTANCE */}
-
-            <div>
-
-              <label className="block text-slate-400 font-bold uppercase mb-1">
-                Identifiant Instance *
-              </label>
-
-              <input
-                type="text"
-                placeholder="Ex: lycee_saint_bernard"
-                value={instanceId}
-                onChange={(e) =>
-                  setInstanceId(e.target.value)
-                }
-                className="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-white font-mono uppercase focus:outline-none focus:border-orange-500 font-bold"
-                required
-              />
-
-            </div>
-
-            {/* ECOLE */}
-
-            <div>
-
-              <label className="block text-slate-400 font-bold uppercase mb-1">
-                Nom Officiel Établissement *
-              </label>
-
-              <input
-                type="text"
-                placeholder="Ex: Lycée Saint Bernard"
-                value={nomEcole}
-                onChange={(e) =>
-                  setNomEcole(e.target.value)
-                }
-                className="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-white focus:outline-none focus:border-orange-500 font-bold"
-                required
-              />
-
-            </div>
-
-            {/* PROVISEUR */}
-
-            <div>
-
-              <label className="block text-slate-400 font-bold uppercase mb-1">
-                Responsable / Proviseur *
-              </label>
-
-              <input
-                type="text"
-                placeholder="Nom du responsable"
-                value={proviseur}
-                onChange={(e) =>
-                  setProviseur(e.target.value)
-                }
-                className="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-white focus:outline-none focus:border-orange-500 font-bold"
-                required
-              />
-
-            </div>
-
-            {/* PASSWORD */}
-
-            <div>
-
-              <label className="block text-slate-400 font-bold uppercase mb-1">
-                🔑 Mot de passe Admin initial *
-              </label>
-
-              <input
-                type="password"
-                placeholder="Mot de passe"
-                value={adminPassword}
-                onChange={(e) =>
-                  setAdminPassword(e.target.value)
-                }
-                className="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-white font-mono focus:outline-none focus:border-orange-500 font-bold"
-                required
-              />
-
-            </div>
-
-            {/* PAYS */}
-
-            <div>
-
-              <label className="block text-slate-400 font-bold uppercase mb-1">
-                Désignation du Pays *
-              </label>
-
-              <input
-                type="text"
-                placeholder="Pays de l'établissement"
-                value={pays}
-                onChange={(e) =>
-                  setPays(e.target.value)
-                }
-                className="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-white focus:outline-none focus:border-orange-500 font-bold"
-                required
-              />
-
-            </div>
-
-            {/* TUTELLE */}
-
-            <div>
-
-              <label className="block text-slate-400 font-bold uppercase mb-1">
-                Ministère de Tutelle *
-              </label>
-
-              <input
-                type="text"
-                placeholder="Ministère de tutelle"
-                value={tutelle}
-                onChange={(e) =>
-                  setTutelle(e.target.value)
-                }
-                className="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-white focus:outline-none focus:border-orange-500 font-bold"
-                required
-              />
-
-            </div>
-
-            {/* DEVISE */}
-
-            <div>
-
-              <label className="block text-slate-400 font-bold uppercase mb-1">
-                Devise *
-              </label>
-
-              <input
-                type="text"
-                placeholder="Devise officielle"
-                value={devise}
-                onChange={(e) =>
-                  setDevise(e.target.value)
-                }
-                className="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-white focus:outline-none focus:border-orange-500 font-bold"
-                required
-              />
-
-            </div>
-
-            {/* TARIF */}
-
-            <div>
-
-              <label className="block text-slate-400 font-bold uppercase mb-1">
-                💰 Tarif annuel par élève *
-              </label>
-
-              <input
-                type="number"
-                min="0"
-                step="1"
-                placeholder="Ex: 350"
-                value={tarifParEleve}
-                onChange={(e) =>
-                  setTarifParEleve(e.target.value)
-                }
-                className="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-white font-mono focus:outline-none focus:border-orange-500 font-bold"
-                required
-              />
-
-              <p className="text-[9px] text-slate-500 mt-1">
-                Ce montant sera multiplié par le nombre réel d'élèves.
-              </p>
-
-            </div>
-
-            {/* BOUTON */}
-
-            <button
-              type="submit"
-              className="w-full bg-orange-500 hover:bg-orange-600 text-white font-black py-3 rounded-xl uppercase tracking-wider transition cursor-pointer mt-2 shadow-md"
-            >
-              ⚡ Activer l'Établissement Client
-            </button>
-
-          </form>
-
-        </div>
-
+      
         {/* ====================================================
             REGISTRE
         ==================================================== */}
 
-        <div className="lg:col-span-2 bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl">
+        <div className="control lg:col-span-2 bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl">
 
-          <h2 className="text-sm font-black text-white uppercase border-b border-slate-800 pb-2 mb-4">
+          <h2 className="text-sm font-black  uppercase border-b border-slate-800 pb-2 mb-4">
             📋 Registre de Contrôle & Facturation Matrice
           </h2>
 
@@ -1109,7 +901,7 @@ const HomeSuperAdmin = () => {
 
                         <td className="py-3 px-3">
 
-                          <p className="font-black text-white uppercase tracking-tight">
+                          <p className="font-black  uppercase tracking-tight">
                             {nomEcoleAffiche}
                           </p>
 
@@ -1231,7 +1023,7 @@ const HomeSuperAdmin = () => {
                                     nomEcoleAffiche
                                   )
                                 }
-                                className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[10px] uppercase px-2.5 py-1.5 rounded-lg transition cursor-pointer shadow-xs"
+                                className="bloccloud bg-emerald-600 hover:bg-emerald-700  font-bold text-[10px] uppercase px-2.5 py-1.5 rounded-lg transition cursor-pointer shadow-xs"
                               >
                                 🔓 Débloquer
                               </button>
@@ -1246,7 +1038,7 @@ const HomeSuperAdmin = () => {
                                     nomEcoleAffiche
                                   )
                                 }
-                                className="bg-orange-600 hover:bg-orange-700 text-white font-bold text-[10px] uppercase px-2.5 py-1.5 rounded-lg transition cursor-pointer shadow-xs"
+                                className="bloccloud bg-orange-600 hover:bg-orange-700  font-bold text-[10px] uppercase px-2.5 py-1.5 rounded-lg transition cursor-pointer shadow-xs"
                               >
                                 🔒 Bloquer
                               </button>
@@ -1261,7 +1053,7 @@ const HomeSuperAdmin = () => {
                                   nomEcoleAffiche
                                 )
                               }
-                              className="bg-red-600/20 hover:bg-red-600 hover:text-white text-red-400 border border-red-900/40 font-bold text-[10px] uppercase px-2.5 py-1.5 rounded-lg transition cursor-pointer"
+                              className="supcloud bg-red-600/20 hover:bg-red-600 hover: text-red-400 border border-red-900/40 font-bold text-[10px] uppercase px-2.5 py-1.5 rounded-lg transition cursor-pointer"
                             >
                               🗑️ Supprimer
                             </button>
@@ -1285,8 +1077,7 @@ const HomeSuperAdmin = () => {
 
         </div>
 
-      </div>
-
+     
       {/* ======================================================
           FOOTER
       ====================================================== */}

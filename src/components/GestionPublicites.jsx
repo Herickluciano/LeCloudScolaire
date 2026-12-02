@@ -389,23 +389,31 @@ const GestionPublicites = () => {
    */
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-900 p-4 md:p-8">
+    <div className="min-h-screen bg-white text-slate-900 p-4 md:p-8">
       <div className="max-w-7xl mx-auto">
 
         {/* =================================================
             HEADER
         ================================================= */}
+  <div>
+          <h1 className="super text-2xl font-black tracking-tight uppercase">
+            ESPACE REPARTISSEUR DES DONNEES
+          </h1>
 
+          <p className="leclou text-slate-400 mt-1 font-bold uppercase tracking-wide">
+            LeCloudScolaire Informatisé et Centralisé
+          </p>
+        </div>
         <div className="mb-8">
-          <p className="text-[10px] text-slate-400 font-black uppercase tracking-[0.25em]">
+          <p className="dministration text-[10px] text-slate-400 font-black uppercase tracking-[0.25em]">
             Administration
           </p>
 
-          <h1 className="text-3xl md:text-4xl font-black text-white mt-2">
+          <h1 className="dministratio text-3xl md:text-4xl font-black  mt-2">
             Gestion des publicités
           </h1>
 
-          <p className="text-sm text-slate-400 mt-2">
+          <p className="dministrati text-sm text-slate-400 mt-2">
             Programme les publicités affichées sur
             l’écran de veille.
           </p>
@@ -435,7 +443,7 @@ const GestionPublicites = () => {
 
           <div className="flex items-center justify-between gap-4 mb-6">
             <div>
-              <h2 className="text-xl font-black">
+              <h2 className="dministrat text-xl font-black">
                 {publiciteEnCours
                   ? "Modifier la publicité"
                   : "Nouvelle publicité"}
@@ -465,8 +473,8 @@ const GestionPublicites = () => {
 
             {/* TITRE */}
 
-            <div className="md:col-span-2">
-              <label className="block text-xs font-black uppercase text-slate-600 mb-2">
+            <div className="ptitre md:col-span-2">
+              <label className="titreblock text-xs font-black uppercase text-slate-600 mb-2">
                 Titre
               </label>
 
@@ -479,14 +487,14 @@ const GestionPublicites = () => {
                   )
                 }
                 placeholder="Ex : Promotion rentrée scolaire"
-                className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 outline-none focus:ring-2 focus:ring-slate-900"
+                className="inputblock w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 outline-none focus:ring-2 focus:ring-slate-900"
               />
             </div>
 
             {/* DESCRIPTION */}
 
-            <div className="md:col-span-2">
-              <label className="block text-xs font-black uppercase text-slate-600 mb-2">
+            <div className="pdes md:col-span-2">
+              <label className="desblock block text-xs font-black uppercase text-slate-600 mb-2">
                 Description
               </label>
 
@@ -500,14 +508,14 @@ const GestionPublicites = () => {
                 }
                 rows={4}
                 placeholder="Description de la publicité..."
-                className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 outline-none focus:ring-2 focus:ring-slate-900 resize-none"
+                className="terablock w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 outline-none focus:ring-2 focus:ring-slate-900 resize-none"
               />
             </div>
 
             {/* URL IMAGE */}
-
-            <div className="md:col-span-2">
-              <label className="block text-xs font-black uppercase text-slate-600 mb-2">
+            <div>
+            <div className="purl md:col-span-2">
+              <label className="imgblock block text-xs font-black uppercase text-slate-600 mb-2">
                 URL de l'image
               </label>
 
@@ -521,9 +529,10 @@ const GestionPublicites = () => {
                   )
                 }
                 placeholder="https://exemple.com/image.jpg"
-                className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 outline-none focus:ring-2 focus:ring-slate-900"
+                className="urlblock w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 outline-none focus:ring-2 focus:ring-slate-900"
               />
-
+              </div>
+             
               <p className="text-[10px] text-slate-400 mt-2">
                 Colle ici l'adresse directe de ton
                 image. Aucun stockage Firebase Storage
@@ -532,13 +541,9 @@ const GestionPublicites = () => {
             </div>
 
             {/* APERCU */}
-
+           <div className="form2 md:col-span-2">
             <div className="md:col-span-2">
-              <label className="block text-xs font-black uppercase text-slate-600 mb-2">
-                Aperçu
-              </label>
-
-              <div className="h-48 rounded-xl overflow-hidden bg-slate-100 border border-slate-200 flex items-center justify-center">
+              <div className="h-img rounded-xl overflow-hidden bg-slate-100 border border-slate-200 flex items-center justify-center">
 
                 {imageValide ? (
                   <img
@@ -551,7 +556,7 @@ const GestionPublicites = () => {
                     }}
                   />
                 ) : (
-                  <span className="text-xs text-slate-400 font-bold">
+                  <span className="text-xs  text-slate-400 font-bold">
                     Aucune image
                   </span>
                 )}
@@ -561,8 +566,8 @@ const GestionPublicites = () => {
 
             {/* DATE DEBUT */}
 
-            <div>
-              <label className="block text-xs font-black uppercase text-slate-600 mb-2">
+            <div className="datedebut  md:col-span-2">
+              <label className="text-datedebut text-xs font-black uppercase text-slate-600 mb-2">
                 Date de début
               </label>
 
@@ -581,8 +586,8 @@ const GestionPublicites = () => {
 
             {/* DATE FIN */}
 
-            <div>
-              <label className="block text-xs font-black uppercase text-slate-600 mb-2">
+            <div className="datefin  md:col-span-2">
+              <label className="text-datefin block text-xs font-black uppercase text-slate-600 mb-2">
                 Date de fin
               </label>
 
@@ -601,8 +606,8 @@ const GestionPublicites = () => {
 
             {/* LIEN */}
 
-            <div>
-              <label className="block text-xs font-black uppercase text-slate-600 mb-2">
+            <div className="lienexterne">
+              <label className="text-lienexterne block text-xs font-black uppercase text-slate-600 mb-2">
                 Lien externe
               </label>
 
@@ -622,8 +627,8 @@ const GestionPublicites = () => {
 
             {/* ORDRE */}
 
-            <div>
-              <label className="block text-xs font-black uppercase text-slate-600 mb-2">
+            <div className="ordre">
+              <label className="text-ordre block text-xs font-black uppercase text-slate-600 mb-2">
                 Ordre d'affichage
               </label>
 
@@ -642,7 +647,7 @@ const GestionPublicites = () => {
 
             {/* ACTIF */}
 
-            <div className="md:col-span-2">
+            <div className="text-active md:col-span-2">
               <label className="flex items-center gap-3 cursor-pointer">
 
                 <input
@@ -670,7 +675,7 @@ const GestionPublicites = () => {
               <button
                 type="submit"
                 disabled={chargement}
-                className="w-full md:w-auto px-8 py-4 rounded-xl bg-slate-950 hover:bg-slate-800 text-white text-xs font-black uppercase disabled:opacity-50"
+                className="btn-active w-full md:w-auto px-2 py-1 rounded-xl bg-slate-950 hover:bg-slate-800  text-xs font-black uppercase disabled:opacity-50"
               >
                 {chargement
                   ? "Enregistrement..."
@@ -678,6 +683,7 @@ const GestionPublicites = () => {
                   ? "Enregistrer les modifications"
                   : "Créer la publicité"}
               </button>
+            </div>
             </div>
 
           </form>

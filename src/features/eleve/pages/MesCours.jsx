@@ -71,45 +71,47 @@ const MesCours = () => {
       <Header/>
       {/* BOUTON RETOUR RESPONSIVE */}
       <div className="max-w-6xl mx-auto mb-4">
-        <Link to="/eleve/dashboard" className="w-full sm:w-auto inline-flex justify-center items-center text-xs font-bold bg-white hover:bg-gray-100 text-gray-700 px-4 py-2.5 rounded-xl border transition shadow-2xs">
-          ⬅️ Retour au Tableau de Bord
+        <Link to="/eleve/dashboard" className="signretourw w-full sm:w-auto inline-flex justify-center items-center text-xs font-bold bg-white hover:bg-gray-100 text-gray-700 px-0 py-1 rounded-xl border transition shadow-2xs">
+          Retour au Tableau de Bord
         </Link>
       </div>
 
       {/* EN-TÊTE ÉPURÉ CONFORMITÉ MINISTERIELLE */}
-      <div className="max-w-6xl mx-auto bg-white border rounded-2xl p-4 sm:p-5 mb-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 shadow-sm">
+      <div className="max-w-6xl mx-auto bg-white  p-4 sm:p-5 mb-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 shadow-sm">
         <div>
-          <span className="bg-orange-100 text-orange-700 font-extrabold text-[9px] uppercase px-2.5 py-1 rounded-md border border-orange-200">📖 Espace Révisions & Rattrapages</span>
-          <h2 className="text-lg sm:text-xl font-black text-slate-900 tracking-tight mt-1 uppercase">Mes Cours En Ligne</h2>
-          <p className="text-xs text-slate-400 font-medium mt-0.5">Retrouvez l'objectif du cours, révisez vos chapitres et complétez vos devoirs en cas d'absence.</p>
+          <span className="signretourtext bg-orange-100 text-orange-700 font-extrabold text-[9px] uppercase px-2.5 py-1 rounded-md border border-orange-200">📖 Espace Révisions & Rattrapages</span>
+          <h2 className="tourtext text-lg sm:text-xl font-black text-slate-900 tracking-tight mt-1 uppercase">Mes Cours En Ligne</h2>
+          <p className="retourtext text-xs text-slate-400 font-medium mt-0.5">Retrouvez l'objectif du cours, révisez vos chapitres et complétez vos devoirs en cas d'absence.</p>
         </div>
-        <div className="bg-slate-900 text-white font-mono font-bold text-xs px-3 py-2 rounded-xl border border-slate-800 uppercase">
+        <div className="bg-slate-900 text-white font-mono font-bold text-xs px-3 py-2  uppercase">
           Classe active : {classeIdEleve}
         </div>
       </div>
 
       {/* BARRE DE TRI ET FILTRES RAPIDES SÉCURISÉE */}
-      <div className="max-w-6xl mx-auto bg-white border rounded-2xl p-4 mb-6 grid grid-cols-1 md:grid-cols-3 gap-4 shadow-sm">
+      <div className="max-w-6xl mx-auto bg-white  p-4 mb-6 grid grid-cols-1 md:grid-cols-3 gap-4 shadow-sm">
         
         {/* Filtre 1 : Recherche textuelle par mots-clés */}
-        <div className="md:col-span-2">
-          <label className="block text-slate-400 font-bold uppercase text-[9px] tracking-wide mb-1">Rechercher par Titre ou Chapitre</label>
+        <div className="nomfamillee form-floating mb-3">
+          <label htmlFor="floatingInput" className="block text-gray-700 text-xs font-bold uppercase mb-1">Rechercher par Titre ou Chapitre</label>
           <input 
             type="text" 
+            id="floatingInput"
+            name="nom"
             placeholder="🔍 Ex: Équations, Discriminant, Notion de fonction..." 
             value={rechercheTexte}
             onChange={(e) => setRechercheContact(e.target.value)}
-            className="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs font-semibold focus:outline-none focus:border-orange-500 transition"
+            className="form-control w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs font-semibold focus:outline-none focus:border-orange-500 transition"
           />
         </div>
 
         {/* Filtre 2 : Tri par discipline d'enseignement */}
-        <div>
-          <label className="block text-slate-400 font-bold uppercase text-[9px] tracking-wide mb-1">Filtrer par Matière</label>
+        <div className='genresexee form-floating mb-3'>
+          <label className="block text-gray-700 text-xs font-bold uppercase mb-1">Filtrer par Matière</label>
           <select 
             value={matiereFiltre} 
             onChange={(e) => setMatiereFiltre(e.target.value)}
-            className="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs font-bold text-slate-800 focus:outline-none focus:border-orange-500 cursor-pointer"
+            className="form-select w-full px-5 py-2 border text-sm rounded-md focus:ring-2 focus:ring-orange-500 bg-white font-medium outline-none"
           >
             <option value="ALL">📚 Toutes les Disciplines ({lecons.length})</option>
             {listeMatieresDisponibles.map(mat => (
@@ -126,17 +128,17 @@ const MesCours = () => {
             ⚠️ Aucun contenu pédagogique ne correspond à vos critères de recherche pour le moment.
           </div>
         ) : (
-          <div className="grid grid-cols-1 gap-4">
+          <div className="courd container grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {coursFiltresEtVérifiés.map((cours) => (
               <div key={cours.id} className="bg-white border border-slate-200/60 rounded-2xl p-4 sm:p-5 shadow-xs relative hover:border-orange-400/30 transition duration-150 animate-fadeIn">
                 
                 {/* En-tête de la fiche de leçon */}
                 <div className="flex justify-between items-start flex-wrap gap-2 border-b pb-2 mb-3">
                   <div>
-                    <span className="bg-purple-100 text-purple-700 font-black text-[9px] uppercase px-2 py-0.5 rounded border border-purple-200 mr-2">{cours.matiere || 'Discipline'}</span>
+                    <span className="bg-purple-100 text-danger font-black text-[9px] uppercase px-2 py-0.5  mr-2">{cours.matiere || 'Discipline'}</span>
                     <h3 className="text-sm sm:text-base font-black text-slate-900 uppercase tracking-tight inline-block mt-1 sm:mt-0">{cours.titre}</h3>
                   </div>
-                  <span className="text-[10px] text-slate-500 font-mono font-bold bg-slate-100 border px-2.5 py-1 rounded-xl shadow-2xs">
+                  <span className="text-[10px] text-slate-500 font-mono font-bold bg-slate-100 shadow-2xs">
                     📅 Dispensé le : {cours.date}
                   </span>
                 </div>
@@ -157,8 +159,8 @@ const MesCours = () => {
 
                 {/* Bloc signature cryptographique de validation */}
                 <div className="mt-3 pt-2 border-t border-slate-100 flex justify-between items-center text-[9px] text-slate-400 font-black uppercase tracking-wider">
-                  <span>Signé numériquement : M. {cours.profName || 'L’Enseignant'}</span>
-                  <span className="text-[8px] text-slate-300 font-mono tracking-normal capitalize">{cours.id}</span>
+                  <span>Signé numériquement : {cours.profName || 'L’Enseignant'}</span>
+                  <br/><span className="text-[6px] text-slate-300 font-mono tracking-normal capitalize">{cours.id}</span>
                 </div>
 
               </div>

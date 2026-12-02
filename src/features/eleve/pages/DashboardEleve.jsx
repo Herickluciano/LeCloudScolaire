@@ -36,7 +36,11 @@ const DashboardEleve = () => {
     schoolName,
     logout
   } = useAuth();
-
+const [isMenuOpen, setIsMenuOpen] = useState(false);
+const handleNavClick = (section) => {
+  setActiveSubSection(section);
+  setIsMenuOpen(false);
+};
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -1474,13 +1478,13 @@ const DashboardEleve = () => {
   // ============================================================
 
   return (
-    <div className="min-h-screen bg-white font-sans sm:p-6 lg:p-8 animate-fadeIn text-gray-700 text-left">
+    <div className="min-h-screen   font-sans sm:p-6 lg:p-8 animate-fadeIn text-gray-700 text-left">
       <Header/>
       {/* ======================================================
           BARRE SUPERIEURE
       ======================================================= */}
 
-      <div className="max-w-7xl mx-auto flex flex-col lg:flex-row justify-between items-start lg:items-center border-b pb-4 mb-6 gap-4">
+      <div className="bg-white max-w-7xl mx-auto flex flex-col lg:flex-row justify-between items-start lg:items-center border-b pb-4 mb-6 gap-4">
 
         <div>
 
@@ -1527,133 +1531,161 @@ const DashboardEleve = () => {
 
         </div>
 
-        {/* ====================================================
-            MENU
-        ===================================================== */}
+      {/* ==================================================== MENU ===================================================== */}
+<nav className="bg-white mobile-nav-container">
+  <style>{`
+    .mobile-nav-container {
+      width: 100%;
+      position: relative;
+    }
+    .mobile-header {
+      display: none;
+    }
+    .nav-links-list {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 4px;
+    }
 
-        <div className="flex flex-wrap bg-white p-1 rounded-xl  text-xs font-black uppercase">
+    /* Règles activées uniquement sur téléphone (moins de 768px) */
+    @media (max-width: 768px) {
+      .mobile-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 14px;
+        border-radius: 8px;
+      }
+      .burger-btn {
+        background: #1e63ee;
+        color: hsl(250, 100%, 2%);
+        border: 1px solid #fb923c;
+        padding: 6px 12px;
+        border-radius: 6px;
+        font-weight: bold;
+        font-size: 16px;
+        position: relative; 
+         top: -162px;
+         left: -330px;
+        cursor: pointer;
+      }
+      .nav-links-list {
+        display: ${isMenuOpen ? 'flex' : 'none'};
+        flex-direction: column;
+        align-items: stretch;
+        background-color: #ffffff;
+        border-radius: 8px;
+         width: 70px;
+         position: absolute;
+          top: -102px;
+         left: 60px;
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
+      }
+    }
+  `}</style>
 
-          <button
-            type="button"
-            onClick={() =>
-              setActiveSubSection(
-                'accueil'
-              )
-            }
-            className={` px-3 py-2 bg-white rounded-lg transition cursor-pointer ${
-              activeSubSection ===
-              'accueil'
-                ? 'bg-slate-900 text-orange-400'
-                : 'text-gray-400 hover:text-gray-600'
-            }`}
-          >
-            Accueil
-          </button>
+  {/* Barre visible uniquement sur téléphone */}
+  <div className="mobile-header">
+    <span className="text-xs font-black uppercase text-orange-400"></span>
+    <button
+      type="button"
+      onClick={() => setIsMenuOpen(!isMenuOpen)}
+      className="burger-btn"
+    >
+      {isMenuOpen ? '✕' : '☰'}
+    </button>
+  </div>
 
-          <button
-            type="button"
-            onClick={() =>
-              setActiveSubSection(
-                'bulletins'
-              )
-            }
-            className={` px-3 py-2 bg-white rounded-lg transition cursor-pointer ${
-              activeSubSection ===
-              'bulletins'
-                ? 'bg-slate-900 text-orange-400'
-                : 'text-gray-400 hover:text-gray-600'
-            }`}
-          >
-            Mon Bulletin
-          </button>
+  {/* Liens du menu */}
+  <div className="lesgroup nav-links-list text-xs font-black uppercase">
+    <button
+      type="button"
+      onClick={() => handleNavClick('accueil')}
+      className={`monter text-left px-3 py-2 rounded-lg transition cursor-pointer ${
+        activeSubSection === 'accueil'
+          ? 'bg-slate-900 text-orange-400'
+          : 'text-gray-400 hover:text-gray-600'
+      }`}
+    >
+      Accueil
+    </button>
 
-          <button
-            type="button"
-            onClick={() =>
-              setActiveSubSection(
-                'classement'
-              )
-            }
-            className={` px-3 py-2 bg-white rounded-lg transition cursor-pointer ${
-              activeSubSection ===
-              'classement'
-                ? 'bg-slate-900 text-orange-400'
-                : 'text-gray-400 hover:text-gray-600'
-            }`}
-          >
-            Top Promotion
-          </button>
+    <button
+      type="button"
+      onClick={() => handleNavClick('bulletins')}
+      className={`monter3 text-left px-3 py-2 rounded-lg transition cursor-pointer ${
+        activeSubSection === 'bulletins'
+          ? 'bg-slate-900 text-orange-400'
+          : 'text-gray-400 hover:text-gray-600'
+      }`}
+    >
+      Mon Bulletin
+    </button>
 
-          <button
-            type="button"
-            onClick={() =>
-              setActiveSubSection(
-                'messages'
-              )
-            }
-            className={` px-3 py-2 bg-white rounded-lg text-gray-400 hover:text-gray-600 transition ${
-              activeSubSection ===
-              'messages'
-                ? 'bg-slate-900 text-orange-400'
-                : 'text-gray-400 hover:text-gray-600'
-            }`}
-          >
-            Notification
-          </button>
+    <button
+      type="button"
+      onClick={() => handleNavClick('classement')}
+      className={`monter4 text-left px-3 py-2 rounded-lg transition cursor-pointer ${
+        activeSubSection === 'classement'
+          ? 'bg-slate-900 text-orange-400'
+          : 'text-gray-400 hover:text-gray-600'
+      }`}
+    >
+      Top Promotion
+    </button>
 
-          <Link
-            to="/components/communication"
-            className=" px-3 py-2 rounded-lg text-gray-400 hover:text-gray-600 transition"
-          >
-           communication 
-          </Link>
+    <Link
+      to="/components/communication"
+      onClick={() => setIsMenuOpen(false)}
+      className="monter5 px-3 py-2 rounded-lg text-gray-400 hover:text-gray-600 transition"
+    >
+      Communication
+    </Link>
 
-          <Link
-          to="/eleve/mescours"
-          className="px-3 py-2 rounded-lg text-gray-400 hover:text-gray-600 transition"
-          >
-            Mes Cours
-          </Link>
-          {/*  <Link
-          to="/eleve/mon-bulletin"
-          className="px-3 py-2 rounded-lg text-gray-400 hover:text-gray-600 transition"
-          >
-            Mes Bullettins
-          </Link> */}
-          <Link
-          to="/components/communication"
-          className="px-3 py-2 rounded-lg text-gray-400 hover:text-gray-600 transition"
-          >
-            Mes Messages / Réclamations
-          </Link>
-          <button
-            type="button"
-            onClick={() => {
-              logout();
-              navigate(
-                '/login',
-                {
-                  replace: true
-                }
-              );
-            }}
-            className=" px-3 py-2 bg-white rounded-lg text-red-500 hover:bg-red-50 transition cursor-pointer"
-          >
-            🚪 Déconnexion
-          </button>
+    <Link
+      to="/eleve/mescours"
+      onClick={() => setIsMenuOpen(false)}
+      className="monter6 px-3 py-2 rounded-lg text-gray-400 hover:text-gray-600 transition"
+    >
+      Mes Cours
+    </Link>
 
-        </div>
+    <Link
+      to="/components/communication"
+      onClick={() => setIsMenuOpen(false)}
+      className="monter1 px-0 py-2 rounded-lg text-gray-400 hover:text-gray-600 transition"
+    >
+      Réclamations
+    </Link>
+
+    <button
+      type="button"
+      onClick={() => {
+        setIsMenuOpen(false);
+        logout();
+        navigate('/login', { replace: true });
+      }}
+      className="monter7 text-left px-3 py-2 rounded-lg text-red-500 hover:bg-red-50 transition cursor-pointer"
+    >
+      Déconnexion
+    </button>
+  </div>
+</nav>
+
+
       </div>
 
       {/* ======================================================
           PERIODE
       ======================================================= */}
 
-      <div className="max-w-7xl mx-auto bg-white border p-4 rounded-xl shadow-2xs mb-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 text-xs font-bold text-left">
+      <div className="bg-white mx-auto">
 
-        <div className="flex items-center gap-3">
+        <div className="flexitem">
 
-          <span className="text-gray-400 uppercase text-[10px]">
+          <span className="periodactext">
             Période active :
           </span>
 
@@ -1666,7 +1698,7 @@ const DashboardEleve = () => {
                 e.target.value
               )
             }
-            className="bg-white border p-2 rounded-lg outline-none cursor-pointer text-gray-800"
+            className="periodactive  border p-2 rounded-lg outline-none cursor-pointer text-gray-800"
           >
             <option value="1">
               Premier Trimestre
@@ -1683,27 +1715,26 @@ const DashboardEleve = () => {
 
         </div>
 
-        <p className="text-[11px] font-mono text-gray-400 font-bold uppercase">
+        <p className="regi text-[11px] px-0 font-mono text-gray-400 font-bold uppercase">
           Régime horaire limite : 18H00
         </p>
 
       </div>
-
       {/* ======================================================
           ACCUEIL
       ======================================================= */}
 
       {activeSubSection ===
         'accueil' && (
-        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-6 animate-fadeIn items-start text-left">
+        <div className="bg-white max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-6 animate-fadeIn items-start text-left">
 
           <div className="md:col-span-3 grid grid-cols-1 sm:grid-cols-3 gap-6">
 
             {/* ABSENCES */}
 
-            <div className="bg-white p-5 rounded-2xl border shadow-2xs">
+            <div>
 
-              <p className="text-[10px] font-black uppercase text-gray-400">
+              <p className="regi-1 text-[10px] font-black uppercase text-gray-400">
                 Absences Trimestre{' '}
                 {trimestreSelectionne}
               </p>
@@ -1717,7 +1748,7 @@ const DashboardEleve = () => {
 
             {/* RANG */}
 
-            <div className="bg-white p-5 rounded-2xl border shadow-2xs">
+            <div>
 
               <p className="text-[10px] font-black uppercase text-gray-400">
                 Position Promotionnelle
@@ -1744,7 +1775,7 @@ const DashboardEleve = () => {
 
             {/* MOYENNE */}
 
-            <div className="bg-white p-5 rounded-2xl border shadow-2xs">
+            <div>
 
               <p className="text-[10px] font-black uppercase text-purple-600">
                 Moyenne Générale T
@@ -1778,7 +1809,7 @@ const DashboardEleve = () => {
 
             <div>
 
-              <h3 className="text-xs font-black text-purple-700 uppercase tracking-wider">
+              <h3 className="rele text-xs font-black text-purple-700 uppercase tracking-wider">
                 📄 Relevé de Notes du
                 Trimestre{' '}
                 {
@@ -1786,7 +1817,7 @@ const DashboardEleve = () => {
                 }
               </h3>
 
-              <p className="text-[10px] text-gray-400 mt-1">
+              <p className="reletext text-[10px] text-gray-400 mt-1">
                 Moyennes transmises par
                 les professeurs et
                 appréciations pédagogiques.
@@ -1799,9 +1830,9 @@ const DashboardEleve = () => {
               onClick={
                 handleTelechargerBulletinPDF
               }
-              className="bg-purple-600 hover:bg-purple-700  font-black text-xs uppercase px-4 py-2 rounded-xl transition shadow-sm cursor-pointer"
+              className="btnfamillee hover:bg-purple-700  font-black text-xs uppercase px-1 py-0 rounded-xl transition shadow-sm cursor-pointer"
             >
-              🖨️ Télécharger mon
+              Télécharger mon
               Bulletin PDF
             </button>
 
@@ -1813,7 +1844,7 @@ const DashboardEleve = () => {
 
           <div className="overflow-x-auto">
 
-            <table className="w-full text-left text-xs font-bold text-gray-700 border-collapse">
+            <table className="tablet w-full text-left text-xs font-bold text-gray-700 border-collapse">
 
               <thead>
 
@@ -1891,7 +1922,7 @@ const DashboardEleve = () => {
                             matiere.professeurName !==
                               '—' && (
                               <span className="block text-[9px] text-gray-400 font-medium normal-case mt-1">
-                                Prof. :{' '}
+                                 Prof. :{' '}
                                 {
                                   matiere.professeurName
                                 }
@@ -2034,7 +2065,7 @@ const DashboardEleve = () => {
 
             <div className="bg-slate-900  rounded-xl p-5 flex justify-between items-center">
 
-              <div>
+              <div className='moy'>
 
                 <p className="text-[9px] text-slate-400 uppercase font-black">
                   Moyenne générale
@@ -2061,7 +2092,7 @@ const DashboardEleve = () => {
 
             </div>
 
-            <div className="bg-purple-50 border border-purple-100 rounded-xl p-5 flex justify-between items-center">
+            <div className="text-moy p-5 flex justify-between items-center">
 
               <div>
 
@@ -2090,13 +2121,13 @@ const DashboardEleve = () => {
               BLOC APPRECIATIONS
           =================================================== */}
 
-          <div className="mt-6">
+          <div className="peda mt-6">
 
-            <h4 className="text-[10px] font-black uppercase text-gray-400 border-b pb-2 mb-3">
-              📝 Appréciations pédagogiques
+            <h4 className="text-danger font-mono font-black text-xs text-gray-700 mb-3">
+             Appréciations pédagogiques
             </h4>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div className="peda-text grid grid-cols-1 md:grid-cols-2 gap-3">
 
               {mesMatieresFiltrees.map(
                 (
@@ -2105,7 +2136,7 @@ const DashboardEleve = () => {
                 ) => (
                   <div
                     key={`appreciation-${index}`}
-                    className="border border-gray-100 rounded-xl p-4 bg-gray-50"
+                    className=" p-4 bg-gray-50"
                   >
 
                     <div className="flex justify-between items-start gap-3">
@@ -2145,7 +2176,7 @@ const DashboardEleve = () => {
 
                     </div>
 
-                    <p className="text-[11px] text-gray-600 italic mt-3 leading-relaxed">
+                    <p className="text-success text-gray-600 italic mt-3 pedatext leading-relaxed">
                       {matiere.appreciation ||
                         'Aucune appréciation enregistrée.'}
                     </p>
@@ -2171,14 +2202,14 @@ const DashboardEleve = () => {
 
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b pb-3 mb-4 gap-2">
 
-            <h3 className="text-xs font-black text-gray-400 uppercase tracking-wider">
+            <h3 className="tablpromo text-xs font-black text-gray-400 uppercase tracking-wider">
               🏆 Relevé d'Excellence
               Promotionnel (
               {promoEleve.toUpperCase()}
               )
             </h3>
 
-            <span className="text-[9px] font-black uppercase bg-purple-50 text-purple-700 px-2 py-1 rounded">
+            <span className="text-danger font-black uppercase bg-purple-50 text-purple-700 px-2 py-1 rounded">
               Trimestre{' '}
               {
                 trimestreSelectionne
@@ -2187,7 +2218,7 @@ const DashboardEleve = () => {
 
           </div>
 
-          <div className="overflow-x-auto">
+          <div className="tabl ">
 
             <table className="w-full text-left text-xs font-bold text-gray-700 border-collapse">
 

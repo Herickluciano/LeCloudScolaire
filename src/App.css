@@ -68,6 +68,7 @@
   top:50px;
     position: relative;
 }
+
 .changerMotDePass {
    font-family: "Inter", sans-serif;
   position: relative;
@@ -222,6 +223,17 @@
   font-weight: bolder;
   top: -277px!important;
    left: -227px!important;
+}
+.tabl {
+ position: relative;
+ display: grid;
+ grid-column: 13px;
+}
+.tablpromo {
+ position: relative;
+font-size: 16px;
+left: -490px;
+top: 46px;
 }
 .taber {
   position: relative;
@@ -383,7 +395,7 @@
  font-family: "Inter", sans-serif;
   position: relative;
  top: 40px;
- left: -41px;
+ left: -78px;
  font-weight: bold;
  font-size: 45px;
 }
@@ -521,12 +533,363 @@ font-family: "Inter", sans-serif;
   top: -95px;
   left: 340px;
 }
+.nomfamiller {
+ font-family: "Inter", sans-serif;
+  position: absolute;
+  top: 275px;
+  left: 110px;
+  width: 250px;
+}
+.nomfamiller1 {
+ font-family: "Inter", sans-serif;
+  position: absolute;
+  top: 275px;
+  left: 380px;
+  width: 250px;
+}
+.nomfamiller2 {
+ font-family: "Inter", sans-serif;
+  position: absolute;
+  top: 275px;
+  float: left;
+  left: 650px;
+  width: 300px;
+}
+.nomfamiller3 {
+ font-family: "Inter", sans-serif;
+  position: absolute;
+  top: 275px;
+  float: left;
+  left: 965px;
+  width: 300px;
+}
+.nomfamiller4 {
+ font-family: "Inter", sans-serif;
+  position: absolute;
+  top: 375px;
+  float: left;
+  left: 190px;
+  width: 300px;
+}
+.nomfamiller5 {
+ font-family: "Inter", sans-serif;
+  position: absolute;
+  top: 375px;
+  float: left;
+  left: 500px;
+  width: 300px;
+}
+.nomfamiller6 {
+ font-family: "Inter", sans-serif;
+  position: absolute;
+  top: 375px;
+  float: left;
+  left: 840px;
+  width: 340px;
+}
+.nomfamillee {
+ font-family: "Inter", sans-serif;
+  position: absolute;
+  top: 195px;
+  left: 390px;
+  float: left;
+}
 .principal {
  font-family: "Inter", sans-serif;
   position: relative;
   top: 20px;
   left: -140px;
   width: 250px;
+}
+.dministration {
+ font-family: "Inter", sans-serif;
+  position: relative;
+  font-weight: inherit;
+  top: -90px!important;
+}
+.dministratio {
+ font-family: "Inter", sans-serif;
+  position: absolute;
+  font-weight: inherit;
+  top: 70px!important;
+  font-size: 30px;
+  color: #ee1212;
+  float: left;
+  left: 560px;
+}
+.dministrati {
+ font-family: "Inter", sans-serif;
+  position: absolute;
+  font-weight: inherit;
+  top: 110px!important;
+  color: #080404;
+  float: left;
+  left: 500px;
+}
+.dministrat {
+ font-family: "Inter", sans-serif;
+  position: absolute;
+  font-weight: inherit;
+  top: 140px!important;
+  color: #080404;
+  float: left;
+  left: 600px;
+}
+.ptitre {
+ font-family: "Inter", sans-serif;
+ font-weight: bold;
+  position: absolute;
+  color: #080404;
+  top: 10px!important;
+  left: -90px;
+}
+.pdes {
+ font-family: "Inter", sans-serif;
+ font-weight: bold;
+  position: relative;
+  color: #080404;
+  top: 10px!important;
+  left: -170px;
+}
+.datedebut {
+ font-family: "Inter", sans-serif;
+ font-weight: bold;
+  position: relative;
+  color: #080404;
+  top: 10px!important;
+  left: -180px;
+}
+.datefin {
+ font-family: "Inter", sans-serif;
+ font-weight: bold;
+  position: relative;
+  color: #080404;
+  top: 40px!important;
+  left: -210px;
+}
+.lienexterne {
+ font-family: "Inter", sans-serif;
+ font-weight: bold;
+  position: relative;
+  color: #080404;
+  top: -100px!important;
+  left: 10px;
+}
+.ordre {
+ font-family: "Inter", sans-serif;
+ font-weight: bold;
+  position: relative;
+  color: #080404;
+  top: -70px!important;
+  left: -5px;
+}
+.h-img {
+ font-family: "Inter", sans-serif;
+ font-weight: bold;
+  position: relative;
+  color: #080404;
+  top: 67px!important;
+   left:353px;
+  width:170px;
+  float:left;
+  height: 50px;
+}
+.text-ordre {
+ font-family: "Inter", sans-serif;
+ font-weight: bold;
+  position: relative;
+  color: #080404;
+  top: -35px!important;
+  left: 99px;
+}
+.text-lienexterne {
+ font-family: "Inter", sans-serif;
+ font-weight: bold;
+  position: relative;
+  color: #080404;
+  top: -35px!important;
+  left: 69px;
+}
+.text-active {
+ font-family: "Inter", sans-serif;
+ font-weight: bold;
+  position: relative;
+  color: #080404;
+  top: -125px!important;
+  left: 239px;
+}
+.configu  {
+ font-family: "Inter", sans-serif;
+ font-weight: bold;
+ font-size: 14px;
+  position: absolute;
+  color: hsl(0, 96%, 50%);
+  top: 55px!important;
+  float:left;
+  left: 250px;
+}
+.text-statut  {
+ font-family: "Inter", sans-serif;
+ font-size: 14px;
+  position: relative;
+  color: hsl(0, 56%, 2%);
+  top: 5px!important;
+  left:-23px
+}
+.text-statut2  {
+ font-family: "Inter", sans-serif;
+ font-size: 14px;
+  position: absolute;
+  color: hsl(0, 56%, 2%);
+  top: 50px!important;
+  left:430px
+}
+.btn-active {
+ font-family: "Inter", sans-serif;
+ font-weight: bold;
+  position: relative;
+  color: #f8f6f6;
+  background-color: #080404;
+  top: -135px!important;
+  left: 259px;
+}
+.text-datefin {
+ font-family: "Inter", sans-serif;
+ font-weight: bold;
+  position: relative;
+  color: #080404;
+  top: -35px!important;
+  left: 63px;
+}
+.text-datedebut {
+ font-family: "Inter", sans-serif;
+ font-weight: bold;
+  position: relative;
+  color: #080404;
+  top: 25px!important;
+  left: -123px;
+}
+.purl {
+ font-family: "Inter", sans-serif;
+ font-weight: bold;
+  position: relative;
+  color: #080404;
+  top: 90px!important;
+  left: -773px;
+}
+.pnom {
+ font-family: "Inter", sans-serif;
+ font-weight: bold;
+  position: absolute;
+  color: #080404;
+  top: 185px!important;
+  left: 320px;
+}
+.text-pnom {
+ font-family: "Inter", sans-serif;
+ font-weight: bold;
+  position: relative;
+  color: #080404;
+  top: -40px!important;
+  left: 185px;
+}
+.pannonce {
+ font-family: "Inter", sans-serif;
+ font-weight: bold;
+  position: relative;
+  color: #080404;
+  top: 25px!important;
+  left: -390px;
+}
+.text-pannonce {
+ font-family: "Inter", sans-serif;
+ font-weight: bold;
+  position: relative;
+  color: #080404;
+  top: -115px!important;
+  left: 165px;
+}
+.plien {
+ font-family: "Inter", sans-serif;
+ font-weight: bold;
+  position: absolute;
+  color: #080404;
+  top: 135px!important;
+  left: 600px;
+}
+.text-plien {
+ font-family: "Inter", sans-serif;
+ font-weight: bold;
+  position: relative;
+  color: #080404;
+  top: -40px!important;
+  left: 190px;
+}
+.btn-depl {
+ font-family: "Inter", sans-serif;
+ font-weight: bold;
+  position: absolute;
+  color: #f8f6f6;
+  background-color: #080404;
+  top: 205px!important;
+  left: 799px;
+}
+.form2 {
+ font-family: "Inter", sans-serif;
+ font-weight: bold;
+  position: absolute;
+  top: 190px!important;
+  left: 773px;
+  float: right;
+}
+.titreblock {
+ font-family: "Inter", sans-serif;
+ font-weight: bold;
+  position: absolute;
+  color: #080404;
+  float: left;
+  top: 210px!important;
+  left: 230px;
+}
+.inputblock {
+ font-family: "Inter", sans-serif;
+ font-weight: bold;
+  position: absolute;
+  color: #080404;
+  float: left;
+  top: 232px!important;
+  left: 230px;
+}
+.terablock {
+ font-family: "Inter", sans-serif;
+ font-weight: bold;
+  position: relative;
+  top: 34px!important;
+  color: #080404;
+}
+.desblock {
+ font-family: "Inter", sans-serif;
+ font-weight: bold;
+  position: relative;
+  top: -104px!important;
+  left: 65px;
+  color: #080404;
+}
+.urlblock {
+ font-family: "Inter", sans-serif;
+ font-weight: bold;
+  position: relative;
+  left: 315px!important;
+  top: -98px!important;
+  color: #080404;
+}
+.imgblock {
+ font-family: "Inter", sans-serif;
+ font-weight: bold;
+  position: relative;
+  left: 405px!important;
+  top: -138px!important;
+  color: #080404;
 }
 .principal-1 {
  font-family: "Inter", sans-serif;
@@ -581,6 +944,21 @@ top:-3px!important;
    top:50px;
    left:22px;
   }
+  .btnfamillee {
+  font-size: small;
+  font-family: "Inter", sans-serif;
+   border-radius: 32px;
+   width: 200px;
+   height: 24px;
+   text-align:center;
+   color: #f5f7fb!important;
+   background-color:  lch(0.41% 4.97 299.82);
+   font-weight: bolder;
+   position: relative;
+   float: right;
+   left: -74px;
+   top: 13px;
+  }
   .signatureeducateur {
   font-size: small;
   font-family: "Inter", sans-serif;
@@ -622,6 +1000,46 @@ top:-3px!important;
    float: right;
     top:20px;
    left:-123px;
+  }
+  .signretourw {
+  font-size: small;
+  font-family: "Inter", sans-serif;
+   width: 200px;
+   height: 30px;
+   text-align:center;
+   color: #f5f7fb!important;
+   background-color:  lch(0.41% 4.97 299.82)!important;
+   font-weight: bolder;
+   position: relative;
+   float: right;
+    top:-60px;
+   left:-123px;
+  }
+  .signretourtext {
+  font-family: "Inter", sans-serif;
+   text-align:center;
+   font-weight: bold;
+   position: relative;
+   top: -93px;
+   left: -90px;
+  }
+  .retourtext {
+  font-family: "Inter", sans-serif;
+   text-align:center;
+   font-weight: bold;
+   position: absolute;
+   color: #f70838;
+   top: 163px;
+   left: 290px;
+  }
+   .tourtext {
+  font-family: "Inter", sans-serif;
+  font-size: 18px;
+   text-align:center;
+   position: relative;
+   float: left;
+   left: 100px;
+   top: -103px;
   }
    .signretou {
   font-size: small;
@@ -1548,12 +1966,21 @@ top:-3px!important;
     height: 390px;       /* Hauteur */
     background: linear-gradient(to right, #84d8b5 30%, blue 70%);
 }
+
 .traite {
   position:absolute;
   left:810px;
   top: 220px;
   width: 4px;         /* Épaisseur */
   height: 380px;       /* Hauteur */
+  background: linear-gradient(to right, #84d8b5 30%, blue 70%);
+}
+.traitelev {
+  position:absolute;
+  left:810px;
+  top: 200px;
+  width: 4px;         /* Épaisseur */
+  height: 300px;       /* Hauteur */
   background: linear-gradient(to right, #84d8b5 30%, blue 70%);
 }
 .traite-pro {
@@ -1897,7 +2324,6 @@ left: 707px;
 .codeTotal {
   font-family: "Inter", sans-serif;
   position:relative;
-  float:left;
  display: flex;
   flex-direction:reverse;
   align-items: center;
@@ -1905,8 +2331,107 @@ left: 707px;
   float:left;
   top: -20px;
   left: 100px;
-  color:hsl(171, 100%, 3%);
+  background-color:hsl(171, 100%, 3%);
+  color: #f0efec;
   font-style:italic;
+  font-weight:bold;
+}
+.btncloud {
+  font-family: "Inter", sans-serif;
+  position:relative;
+  float:right;
+  top: -80px;
+  left: -230px;
+  background-color:hsl(171, 100%, 3%);
+  color: #f0efec;
+  font-weight:bold;
+}
+.supcloud {
+  font-family: "Inter", sans-serif;
+  position:relative;
+  float:right;
+   top: -27px;
+  left: 25px;
+  background-color:hsl(171, 100%, 3%);
+  color: #f0efec;
+  font-weight:bold;
+}
+.bloccloud {
+  font-family: "Inter", sans-serif;
+  position:relative;
+  float:left;
+  left: -25px;
+  background-color:hsl(171, 100%, 3%);
+  color: #f0efec;
+  font-weight:bold;
+}
+.linkcloud {
+  font-family: "Inter", sans-serif;
+  position:relative;
+  float:right;
+  top: -125px;
+  left: -460px;
+  background-color:hsl(171, 100%, 3%);
+  color: #f0efec;
+  font-weight:bold;
+}
+.max-w7xl {
+  position: absolute;
+  top: 73px;
+  left: 220px;
+  display: flex;
+  flex-direction:row ;
+  padding: 23px;
+  margin: 23px;
+}
+.shadow3{
+ position: relative;
+ float: right;
+ left: 184px;
+}
+.shadow2{
+ position: relative;
+ float: right;
+ left: 104px;
+}
+.linkcloud2 {
+  font-family: "Inter", sans-serif;
+  position:relative;
+  float:right;
+  top: -125px;
+  left: -430px;
+  background-color:hsl(171, 100%, 3%);
+  color: #f0efec;
+  font-weight:bold;
+}
+.linkcloud2a {
+  font-family: "Inter", sans-serif;
+  position:relative;
+  float:right;
+  top: -105px;
+  left: -300px;
+  background-color:hsl(171, 100%, 3%);
+  color: #f0efec;
+  font-weight:bold;
+}
+.linkcloud3 {
+  font-family: "Inter", sans-serif;
+  position:relative;
+  float:left;
+  top: -125px;
+  left: 120px;
+  background-color:hsl(171, 100%, 3%);
+  color: #f0efec;
+  font-weight:bold;
+}
+.linkcloud3a {
+  font-family: "Inter", sans-serif;
+  position:relative;
+  float:left;
+  top: -105px;
+  left: 240px;
+  background-color:hsl(171, 100%, 3%);
+  color: #f0efec;
   font-weight:bold;
 }
 .codepromo {
@@ -1937,17 +2462,76 @@ left: 707px;
   top: -94px;
   left: 580px;
 }
+.genresexee {
+ font-family: "Inter", sans-serif;
+  position: absolute;
+  float: left;
+  top: 194px;
+  left: 620px;
+}
 .genres {
  font-family: "Inter", sans-serif;
   position: absolute;
   top: 294px;
   left: 440px;
 }
+.courd {
+  font-family: "Inter", sans-serif;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap; /* Oblige à aller à la ligne après 4 éléments */
+  gap: 16px;       /* Espace entre les cartes (équivalent à gap-4) */
+  position: relative;
+  left: 98px;
+  top: -80px;
+}
+
+/* Chaque fiche de cours à l'intérieur de .courd */
+.courd > div {
+  /* 25% de largeur moins les 3 espaces de 16px (48px / 4 = 12px) */
+  width: calc(25% - 12px); 
+  box-sizing: border-box;
+}
+
 .fichier {
   position: relative;
   width: 350px;
   top: -27px;
   left: 770px;
+}
+.super {
+   font-family: "Inter", sans-serif;
+  font-weight: bold;
+  position: relative;
+  font-size: 27px!important;
+  top: -54px;
+  color: hsl(0, 94%, 49%);
+}
+.leclou {
+   font-family: "Inter", sans-serif;
+  font-weight: bold;
+  position: relative;
+  font-size: 16px!important;
+  top: -90px;
+}
+.firestore {
+   font-family: "Inter", sans-serif;
+  position: relative;
+  top: -70px;
+  text-align: center!important;
+}
+.boug {
+   font-family: "Inter", sans-serif;
+  position: relative;
+ left: 123px;
+ color: hsl(150, 93%, 39%);
+  text-align: center!important;
+}
+.control {
+   font-family: "Inter", sans-serif;
+  position: relative;
+ top: -60px;
+  text-align: center!important;
 }
 .expe {
   position: relative;
@@ -3735,6 +4319,11 @@ position:relative;
   height: 100px;
   top: 24px;
   }
+  .flexitem {
+   position: relative;
+   left: -503px;
+   top: -14px;
+  }
    .promo1 {
    font-size: 14px;
   font-family: "Inter", sans-serif;
@@ -5237,28 +5826,108 @@ top: 5px;
 .compagnon {
     font-family: "Inter", sans-serif;
      font-weight: bold;
+     font-size: 16px;
    position: relative;
-  left: -30px;
-  top: -83px;
+  left: 60px;
+  top: -53px;
+  }  
+  .periodactext {
+   font-family: "Inter", sans-serif;
+   font-size: 16px;
+    position: relative;
+   top: -14px;
+   left: 136px;
+  } 
+   .regi {
+   font-family: "Inter", sans-serif;
+   font-size: 16px;
+    position: relative;
+   left: -456px;
+  } 
+  .regi-1 {
+   font-family: "Inter", sans-serif;
+   font-size: 16px;
+    position: relative;
+   left: -456px;
+  } 
+  .periodactive {
+   font-family: "Inter", sans-serif;
+   font-size: 14px;
+    color: blue;
+    position: relative;
+  top: 10px;
+  } 
+  .lesgroup {
+   font-family: "Inter", sans-serif;
+   font-size: 14px;
+    text-align: justify!important;
+    position: relative;
+    top: -40px;
+    left: 113px;
+    color: #130101;
+    float: left;
+    padding-bottom: 60px!important;
   } 
   .eleve {
-    font-family: "Inter", sans-serif;
-     font-weight: bold;
+  font-family: "Inter", sans-serif;
+  font-weight: bold;
    position: relative;
-  left: -30px;
-  top: -83px;
-  font-size: 28px;
+  left: 100px;
+  top: -103px;
+  float: left;
+  font-size: 18px;
   } 
   .elevematricul {
     font-family: "Inter", sans-serif;
    position: relative;
-  left: -30px;
-  top: -103px;
-  font-size: 18px;
+  left: -100px;
+  top: -53px;
+  float: right;
+  font-size: 13px;
   font-weight: bolder;
    color: hsl(0, 92%, 49%)!important;
   } 
-
+ .tablet {
+   font-family: "Inter", sans-serif;
+    position: relative;
+   left: 104px;
+  
+  } 
+  .rele {
+   font-family: "Inter", sans-serif;
+    position: absolute;
+  left: 34px;
+   font-size: 18px;
+  }
+   .reletext {
+   font-family: "Inter", sans-serif;
+    position: absolute;
+     left: 404px;
+     color: #ee1212;
+  }
+   .text-moy {
+   font-family: "Inter", sans-serif;
+    position: absolute;
+     left: 84px;
+     top: 485px;
+  }
+   .peda {
+   font-family: "Inter", sans-serif;
+    position: absolute;
+     left: 884px;
+     top: 465px;
+  }
+   .peda-text {
+   font-family: "Inter", sans-serif;
+    position: relative;
+     top: -45px;
+  }
+   .pedatext {
+   font-family: "Inter", sans-serif;
+   font-weight: bold;
+    position: relative;
+     top: -15px;
+  }
   /* Media query pour les smartphones */
 @media screen and (max-width: 767px) {
 
@@ -5436,17 +6105,17 @@ top: 5px;
   .lyceheader {
  font-family: "Inter", sans-serif;
   position: relative;
- top: -20px;
- left: -25px;
- font-size: 24px!important;
+ top: -10px;
+ font-size: 22px!important;
  font-weight: bold;
+ left: 10px;
 }
  .entete {
     font-family: "Inter", sans-serif;
      font-weight: bold;
-     position: relative;
+     position: absolute;
      font-size: 11px;
-     float: left;
+     top: -45px;
      font-style: italic;
   }
   .barre {
@@ -5454,13 +6123,11 @@ top: 5px;
     top: 357px!important;
   }
   .barre-bi-couleurheader {
-  width: 100%;
-  height: 20px;
+  width: 530px;
   background: linear-gradient(to right, #84d8b5 30%, blue 70%);
   position: relative;
-  top: -23px;
-  left: -24px;
-  width: 390px;
+  top: -24px;
+  left: -124px!important;
 }
 .pays {
     font-family: "Inter", sans-serif;
@@ -5468,7 +6135,7 @@ top: 5px;
      color: hwb(349 0% 95%)!important;
      position: relative;
      top: 45px!important;
-     left: 6px;
+     left: 30px;
      font-size: 8px;
   }
    .devise {
@@ -5477,17 +6144,19 @@ top: 5px;
      color: hsl(348, 45%, 98%)!important;
      position: relative;
      top: 45px!important;
-     left: 60px;
-     font-size: 8px;
+     left: 250px;
+     float: right;
+     font-size: 9px;
   }
   .ministereheader {
     font-family: "Inter", sans-serif;
      font-weight: bold;
-     color: hwb(351 0% 95%)!important;
+     color: lch(1.7% 0.28 19.3)!important;
      position: relative;
-     top: 45px!important;
-     left: -3px;
-     font-size: 9px;
+     top: 55px!important;
+     left: 310px;
+     width: 70px;
+     font-size: 6px;
   }
   .direction {
     font-family: "Inter", sans-serif;
@@ -5506,24 +6175,131 @@ top: 5px;
   }
   
   .eleve {
-    font-family: "Inter", sans-serif;
-     font-weight: bold;
+  font-family: "Inter", sans-serif;
+  font-weight: bold;
    position: relative;
-  left: -30px;
-  top: -163px;
+  left: 110px;
+  top: -63px;
   font-size: 20px;
   } 
   .manager {
- visibility: hidden;
+  font-family: "Inter", sans-serif;
+   position: relative;
+  left: 0px!important;
+  top: 73px;
+  font-size: 11px;
+  font-weight: bolder;
+  width: 290px;
+  color: hsl(0, 92%, 49%)!important;
 }
  .compagnon {
- visibility: hidden;
+  position: relative;
+  left: 23px;
+  top: -73px!important;
+  font-size: 16px!important;
 }
+.compagnon {
+  position: relative;
+  left: 23px;
+  top: -63px;
+  font-size: 12px;
+}
+.lesgroup {
+   font-family: "Inter", sans-serif;
+   font-size: 14px;
+    display: flex;
+    background-color: inherit;
+    flex-direction: column;
+    text-align: justify!important;
+    position: absolute;
+    float: left;
+    left: 58px;
+    top: -104px;
+    background-color: #ddd;
+  } 
+  .maxw7xl {
+   font-family: "Inter", sans-serif;
+    text-align: justify!important;
+    position: relative; 
+  } 
+ .monter {
+   position: relative;
+   font-family: "Inter", sans-serif;
+   font-weight: bold;
+   top: -12px;
+   background-color:inherit;
+   left: -90px;
+  }
+  .monter1 {
+   position: relative;
+   font-family: "Inter", sans-serif;
+   font-weight: bold;
+   top: -48px;
+   background-color:inherit;
+   left: -70px;
+  }
+  .monter3 {
+   position: relative;
+   font-family: "Inter", sans-serif;
+   font-weight: bold;
+   top: -32px;
+   background-color:inherit;
+   left: -75px;
+  }
+  .monter4 {
+   position: relative;
+   font-family: "Inter", sans-serif;
+   font-weight: bold;
+   top: -62px;
+   background-color:inherit;
+   left: -67px;
+  }
+  .monter5 {
+   position: relative;
+   font-family: "Inter", sans-serif;
+   font-weight: bold;
+   top: -72px;
+   background-color:inherit;
+   left: -65px;
+  }
+  .monter6 {
+   position: relative;
+   font-family: "Inter", sans-serif;
+   font-weight: bold;
+   top: -72px;
+   background-color:inherit;
+   left: -80px;
+  }
+  .monter7 {
+   position: relative;
+   font-family: "Inter", sans-serif;
+   font-weight: bold;
+   top: -132px;
+   background-color:inherit;
+   left: -70px;
+  }
+  .periodactive {
+   font-family: "Inter", sans-serif;
+   font-size: 14px;
+    color: blue;
+    position: relative;
+   top: -34px;
+   left: 14px;
+  } 
+   .periodactext {
+   font-family: "Inter", sans-serif;
+   font-size: 16px;
+    font-weight: bold;
+    position: relative;
+   top: -34px;
+   float: left;
+   left: -16px;
+  } 
  .elevematricul {
     font-family: "Inter", sans-serif;
-   position: relative;
-  left: 40px!important;
-  top: -173px;
+   position: absolute;
+  left: 75px!important;
+  top: 200px;
   font-size: 11px;
   font-weight: bolder;
   width: 260px;
@@ -5658,4 +6434,30 @@ width: 80%;
    width: 80%;
    left: 50px;
   }
+  .flexitem {
+   position: relative;
+   left: -3px;
+   top: 5px;
+  }
+  
+.barre-bi-couleur {
+  width: 100%;
+  height: 20px;
+  position: relative;
+  left: 8px;
+  background: linear-gradient(to right, #84d8b5 30%, blue 70%);
+}
+ .regi-1 {
+   font-family: "Inter", sans-serif;
+   font-size: 18px;
+    position: absolute;
+   left: 104px;
+   top: 323px;
+  } 
+   .tablet {
+   font-family: "Inter", sans-serif;
+    position: relative;
+    width: 50px!important;
+    float: left;
+  } 
 }

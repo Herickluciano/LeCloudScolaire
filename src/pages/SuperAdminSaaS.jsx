@@ -157,41 +157,51 @@ const SuperAdminSaaS = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 font-sans p-4 sm:p-6 lg:p-8 animate-fadeIn text-gray-700">
-      
+    <div className="min-h-screen bg-white font-sans p-4 sm:p-6 lg:p-8 animate-fadeIn text-gray-700">
+       <div>
+          <h1 className="super text-2xl font-black tracking-tight uppercase">
+            ESPACE REPARTISSEUR DES DONNEES
+          </h1>
+
+          <p className="leclou text-slate-400 mt-1 font-bold uppercase tracking-wide">
+            LeCloudScolaire Informatisé et Centralisé
+          </p>
+        </div>
       {/* NAVIGATION PRINCIPALE */}
-      <div className="max-w-7xl mx-auto flex justify-between items-center border-b pb-4 mb-8">
+      <div className="max-w-7xl mx-auto flex justify-between items-center pb-4 mb-8">
         <button 
           type="button" 
           onClick={() => { logout(); navigate('/login'); }} 
-          className="bg-black hover:bg-red-700  font-bold text-xs uppercase tracking-wider px-4 py-2.5 rounded-xl transition cursor-pointer shadow-md"
+          className="btncloud bg-black hover:bg-red-700  font-bold text-xs uppercase tracking-wider px-4 py-2.5 rounded-xl transition cursor-pointer shadow-md"
         >
           🚪 Quitter le Noyau
         </button>
       </div>
         <Link
   to="/components/pub-notification"
-  className="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-800 transition"
+  className="linkcloud3a flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-800 transition"
 >
   📢
   <span>Pub dans page eveille</span>
 </Link>
-          <Link to="/superadmin/publicites"  className="bg-slate-950 hover:bg-slate-800 border border-slate-800 text-emerald-400 font-bold text-xs uppercase tracking-wider px-3.5 py-2 rounded-lg transition">📢 Pub dans page notification</Link>
+          <Link to="/superadmin/publicites"  className="linkcloud2a flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800  text-emerald-400 font-bold text-xs uppercase tracking-wider  rounded-lg transition">
+          📢 Pub dans page notification
+          </Link>
       {/* STATISTIQUES FINANCIÈRES CENTRALISÉES */}
-      <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-6 mb-8 text-left">
-        <div className="bg-white p-6 rounded-2xl border border-gray-100 shadow-2xs">
+      <div className="max-w7xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-6 mb-8 text-left">
+        <div className=" p-6 ">
           <p className="text-[10px] font-black uppercase text-gray-400 tracking-wider">Établissements Actifs</p>
           <p className="text-3xl font-black text-gray-900 mt-1">{statsGlobales.totalEcoles}</p>
           <p className="text-[10px] text-emerald-600 font-bold mt-2">● Instances serveurs au vert</p>
         </div>
 
-        <div className="bg-white p-6 rounded-2xl border border-gray-100 shadow-2xs">
+        <div className="shadow2 p-6 ">
           <p className="text-[10px] font-black uppercase text-gray-400 tracking-wider">Volume Global Apprenants</p>
           <p className="text-3xl font-black text-purple-700 mt-1">{statsGlobales.totalElevesSaaS}</p>
           <p className="text-[10px] text-gray-400 font-medium mt-2">Licences d'accès consommées</p>
         </div>
 
-        <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm">
+        <div className=" p-6  shadow3">
           <p className="text-[10px] font-black uppercase text-orange-600 tracking-wider">Chiffre d'Affaires Récurrent Mensuel</p>
           <p className="text-3xl font-black text-gray-900 mt-1">
             {statsGlobales.chiffreAffairesTotal.toLocaleString('fr-FR')} <span className="text-lg font-bold text-gray-500">FCFA</span>
@@ -203,8 +213,8 @@ const SuperAdminSaaS = () => {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
         
         {/* FORMULAIRE DE CONFIGURATION INTERNATIONALISÉE */}
-        <div className="bg-white p-5 rounded-2xl border shadow-sm h-fit text-left">
-          <h3 className="text-xs font-black text-purple-700 uppercase tracking-wider border-b pb-3 mb-4">🏛️ Déployer une Nouvelle École</h3>
+        <div className="bg-white p-5  h-fit text-left">
+          <h3 className="text-danger font-black text-purple-700 uppercase tracking-wider border-b pb-3 mb-4">🏛️ Déployer une Nouvelle École 🏛️</h3>
           
           {msgForm.text && (
             <div className={`p-3 mb-4 rounded-lg text-xs font-bold ${
@@ -214,91 +224,105 @@ const SuperAdminSaaS = () => {
             </div>
           )}
 
-                    <form onSubmit={handleDeployNewSchool} className="space-y-4 text-xs font-bold text-gray-700">
-            <div>
-              <label className="block text-gray-400 uppercase mb-1">Identifiant Instance (Sans espaces) *</label>
+            <form onSubmit={handleDeployNewSchool} className="space-y-4 text-xs font-bold text-gray-700">
+            <div className='nomfamiller form-floating mb-3'>
+              <label htmlFor="floatingInput" className="block text-gray-700 uppercase mb-1">Identifiant Instance (Sans espaces) *</label>
               <input 
-                type="text" 
+                type="text"
+                  id="floatingInput"
+                  name="nom"
                 placeholder="Ex: lycee_gagnoa, lycee_libreville" 
                 value={nouvelIdEcole} 
                 onChange={(e) => setNouvelIdEcole(e.target.value)} 
-                className="w-full bg-gray-50 border rounded-lg p-2.5 font-mono text-gray-800 outline-none focus:ring-2 focus:ring-purple-500" 
+                 className="form-control bg-gray-50 border rounded-lg p-2.5 font-mono text-gray-800 outline-none focus:ring-2 focus:ring-purple-500" 
                 required 
               />
             </div>
 
-            <div>
-              <label className="block text-gray-400 uppercase mb-1">Nom Officiel Établissement *</label>
+            <div className='nomfamiller1 form-floating mb-3'>
+              <label htmlFor="floatingInput" className="block text-gray-700 uppercase mb-1">Nom Officiel Établissement *</label>
               <input 
-                type="text" 
+                 type="text"
+                  id="floatingInput"
+                  name="nom"
                 placeholder="Ex: Lycée Classique d'Abidjan" 
                 value={nouveauNomEcole} 
                 onChange={(e) => setNouvauNomEcole(e.target.value)} 
-                className="w-full bg-gray-50 border rounded-lg p-2.5 text-gray-800 outline-none focus:ring-2 focus:ring-purple-500" 
+                className="form-control w-full bg-gray-50 border rounded-lg p-2.5 text-gray-800 outline-none focus:ring-2 focus:ring-purple-500" 
                 required 
               />
             </div>
 
-            <div>
-              <label className="block text-gray-400 uppercase mb-1">Nom du Premier Responsable / Proviseur *</label>
+            <div className='nomfamiller2 form-floating mb-3'>
+              <label htmlFor="floatingInput" className="block text-gray-700 text-gray-400 uppercase mb-1">Nom du Premier Responsable / Proviseur *</label>
               <input 
-                type="text" 
+                type="text"
+                  id="floatingInput"
+                  name="nom" 
                 placeholder="Ex: M. GOUEDE Eric" 
                 value={responsableNom} 
                 onChange={(e) => setResponsableNom(e.target.value)} 
-                className="w-full bg-gray-50 border rounded-lg p-2.5 text-gray-800 outline-none focus:ring-2 focus:ring-purple-500" 
+                className="form-control w-full bg-gray-50 border rounded-lg p-2.5 text-gray-800 outline-none focus:ring-2 focus:ring-purple-500" 
                 required 
               />
             </div>
 
-            <div>
-              <label className="block text-purple-900 uppercase mb-1">🔑 Mot de passe d'administration attribué *</label>
+            <div className='nomfamiller3 form-floating mb-3'>
+              <label htmlFor="floatingInput" className="block text-purple-900 uppercase mb-1">🔑 Mot de passe d'administration attribué *</label>
               <input 
-                type="text" 
+                 type="text"
+                  id="floatingInput"
+                  name="nom" 
                 placeholder="Ex: Admin2026!" 
                 value={motDePasseSaisi} 
                 onChange={(e) => setMotDePasseSaisi(e.target.value)} 
-                className="w-full bg-purple-50/50 border border-purple-200 rounded-lg p-2.5 text-purple-950 font-black outline-none focus:ring-2 focus:ring-purple-500" 
+                className="form-control w-full bg-purple-50/50 border border-purple-200 rounded-lg p-2.5 text-purple-950 font-black outline-none focus:ring-2 focus:ring-purple-500" 
                 required 
               />
             </div>
 
             {/* 🌍 BLOC DE GEOLOCALISATION INSTITUTIONNELLE DU COMPTE CLIENT */}
-            <div className="p-3 bg-amber-50/60 border border-dashed border-amber-200 rounded-xl space-y-3">
-              <p className="text-[10px] text-amber-800 font-black uppercase tracking-wider">Bloc d'alignement territorial</p>
+            <div className="p-5 bg-amber-50/60  space-y-3">
+              <p className="text-danger text-amber-800 font-black uppercase tracking-wider">Bloc d'alignement territorial</p>
               
-              <div>
-                <label className="block text-amber-700 uppercase text-[9px] mb-1">Désignation du Pays Souverain *</label>
+              <div className='nomfamiller5 form-floating mb-3'>
+                <label htmlFor="floatingInput" className="block text-amber-700 uppercase text-[9px] mb-1">Désignation du Pays Souverain *</label>
                 <input 
-                  type="text" 
+                  type="text"
+                  id="floatingInput"
+                  name="nom" 
                   placeholder="Ex: RÉPUBLIQUE DU GABON" 
                   value={paysEtablissement} 
                   onChange={(e) => setPaysEtablissement(e.target.value)} 
-                  className="w-full bg-white border rounded-md p-2 text-gray-800 outline-none" 
+                  className="form-control w-full bg-white border rounded-md p-2 text-gray-800 outline-none" 
                   required 
                 />
               </div>
 
-              <div>
-                <label className="block text-amber-700 uppercase text-[9px] mb-1">Devise / Slogan National *</label>
+              <div className='nomfamiller4 form-floating mb-3'>
+                <label htmlFor="floatingInput" className="block text-amber-700 uppercase text-[9px] mb-1">Devise / Slogan National *</label>
                 <input 
-                  type="text" 
+                  type="text"
+                  id="floatingInput"
+                  name="nom"  
                   placeholder="Ex: Union - Travail - Justice" 
                   value={deviseEtat} 
                   onChange={(e) => setDeviseEtat(e.target.value)} 
-                  className="w-full bg-white border rounded-md p-2 text-gray-800 outline-none" 
+                  className="form-control w-full bg-white border rounded-md p-2 text-gray-800 outline-none" 
                   required 
                 />
               </div>
 
-              <div>
-                <label className="block text-amber-700 uppercase text-[9px] mb-1">Ministère de Tutelle de Rattachement *</label>
+             <div className='nomfamiller6 form-floating mb-3'>
+                <label htmlFor="floatingInput" className="block text-amber-700 uppercase text-[9px] mb-1">Ministère de Tutelle de Rattachement *</label>
                 <input 
-                  type="text" 
+                   type="text"
+                  id="floatingInput"
+                  name="nom" 
                   placeholder="Ex: MINISTÈRE DE L'ÉDUCATION NATIONALE" 
                   value={ministereRattachement} 
                   onChange={(e) => setMinistereRattachement(e.target.value)} 
-                  className="w-full bg-white border rounded-md p-2 text-gray-800 outline-none uppercase" 
+                  className="form-control w-full bg-white border rounded-md p-2 text-gray-800 outline-none uppercase" 
                   required 
                 />
               </div>
